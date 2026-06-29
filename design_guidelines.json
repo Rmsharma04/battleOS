@@ -1,0 +1,105 @@
+{
+  "project_name": "DanceOS",
+  "theme": "dark",
+  "archetype": "Swiss & High-Contrast (Neo-Brutalist / Street Cypher)",
+  "vibe": "Kinetic, raw, structural, function-forward, underground street culture meets terminal OS.",
+  "typography": {
+    "heading_font": "Unbounded",
+    "body_font": "JetBrains Mono",
+    "font_pairings_rationale": "Unbounded provides a wide, kinetic, heavy-weight street feel. JetBrains Mono delivers the 'OS/Terminal' data-density aspect. Avoids generic Inter/Space Grotesk.",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter uppercase",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight uppercase",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "body": "text-base font-medium leading-relaxed tracking-tight",
+      "metadata": "text-xs font-medium tracking-[0.2em] uppercase"
+    }
+  },
+  "colors": {
+    "background": {
+      "primary": "#050505",
+      "secondary": "#0F0F0F",
+      "tertiary": "#1A1A1A"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A1A1AA",
+      "muted": "#52525B",
+      "inverse": "#000000"
+    },
+    "brand": {
+      "primary": "#EAFF00",
+      "primary_hover": "#D4E600",
+      "accent": "#FF3B30",
+      "border": "rgba(255, 255, 255, 0.15)"
+    }
+  },
+  "layout": {
+    "spacing_scale": "Generous scaling: p-4 for dense data, p-8 or p-12 for bento grid containers.",
+    "border_radius": "rounded-none (0px) or entirely pill-shaped for specific floating actions. Emphasizes brutalist edge.",
+    "borders": "1px solid border-white/15 everywhere instead of drop shadows. High luminance contrast.",
+    "grid_system": "Bento grid (grid-cols-1 md:grid-cols-4 lg:grid-cols-12), dense layout, asymmetrical card groups.",
+    "navigation": "Mobile-first sticky bottom navigation bar with 1px top border and backdrop-blur. Desktop uses a side terminal drawer or top bar."
+  },
+  "components": {
+    "cards": "Flat background (bg-[#0F0F0F]), 1px solid border (border-white/15), zero radius. Hover states shift border color to brand-primary (#EAFF00) and slightly lift.",
+    "buttons": "Brutalist forms. Either sharp rectangles with solid background, or outlined. Primary CTAs use bg-[#EAFF00] text-black font-bold uppercase.",
+    "inputs": "bg-transparent, 1px solid border-white/20, text-white, focus:border-[#EAFF00] focus:ring-1 focus:ring-[#EAFF00]. Zero radius.",
+    "bottom_nav": "Fixed bottom, backdrop-blur-xl bg-black/80, border-t border-white/10. Active states indicated by neon yellow top border or glowing icon."
+  },
+  "motion": {
+    "transitions": "Snappy, spring-based transitions for interactive elements. Minimal duration (0.2s).",
+    "kinetic_typography": "Use marquees or horizontally scrolling text for section dividers (e.g., 'CYPHER // BATTLE // CYPHER')."
+  },
+  "empty_states": {
+    "home": {
+      "title": "SYSTEM STANDBY",
+      "description": "No active cyphers in your sector. Awaiting signal."
+    },
+    "battles": {
+      "title": "NO BATTLES FOUND",
+      "description": "The arena is empty. Initiate a new battle sequence to populate the grid."
+    },
+    "crews": {
+      "title": "CREW REGISTRY EMPTY",
+      "description": "No squads detected. Form a crew or sync with existing units."
+    },
+    "profile": {
+      "title": "GHOST IN THE MACHINE",
+      "description": "Identity not established. Update your profile parameters."
+    },
+    "settings": {
+      "title": "SYSTEM CONFIG",
+      "description": "All parameters at default. Adjust OS preferences."
+    }
+  },
+  "media": {
+    "images": [
+      {
+        "category": "hero_home",
+        "description": "Energetic breakdancer performing a handstand mid-move in an urban setting.",
+        "url": "https://images.pexels.com/photos/26870547/pexels-photo-26870547.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      {
+        "category": "hero_battles",
+        "description": "Breakdancer showcasing an impressive move in a modern urban environment.",
+        "url": "https://images.pexels.com/photos/16680486/pexels-photo-16680486.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      {
+        "category": "background_texture",
+        "description": "Vibrant neon street lights on a rainy night, providing street OS flavor.",
+        "url": "https://images.pexels.com/photos/1510610/pexels-photo-1510610.jpeg"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Build the application as a React PWA using Vite or Create React App, configured for mobile-first views.",
+    "Implement the bottom navigation bar for mobile, replacing standard headers where appropriate.",
+    "Use Phosphor Icons or Lucide-React for sharp, technical icons.",
+    "Implement the empty states on the 5 foundational pages: Home, Battles, Crews, Profile, Settings.",
+    "Enforce the brutalist UI: `rounded-none`, 1px borders (`border-white/15`), dark mode by default (`bg-[#050505]`).",
+    "Integrate 'Unbounded' font for headings and 'JetBrains Mono' for body via Google Fonts.",
+    "Ensure all interactive elements have data-testid attributes for testing.",
+    "Include a kinetic marquee component using react-fast-marquee or plain CSS."
+  ]
+}
