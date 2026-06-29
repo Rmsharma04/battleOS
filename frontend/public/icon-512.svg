@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#050505"/>
+  <rect x="24" y="24" width="464" height="464" fill="none" stroke="#EAFF00" stroke-width="8"/>
+  <text x="256" y="240" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="108" fill="#EAFF00" letter-spacing="-6">DANCE</text>
+  <text x="256" y="348" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="108" fill="#FFFFFF" letter-spacing="-6">OS</text>
+  <circle cx="430" cy="82" r="16" fill="#FF3B30"/>
+  <text x="256" y="430" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="22" fill="#A1A1AA" letter-spacing="6">// CYPHER.SYSTEM</text>
+</svg>

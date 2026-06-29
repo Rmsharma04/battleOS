@@ -1,0 +1,25 @@
+{
+  "short_name": "DanceOS",
+  "name": "DanceOS — Operating System for Dance Battles",
+  "description": "Organize, run and remember dance battles. A mobile-first OS for cyphers, crews and judges.",
+  "icons": [
+    {
+      "src": "icon-192.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#050505",
+  "background_color": "#050505",
+  "categories": ["entertainment", "sports", "lifestyle"]
+}
