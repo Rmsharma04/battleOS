@@ -1,14 +1,14 @@
 import { NavLink } from "react-router-dom";
-import { Home, Swords, Users, User, Settings as SettingsIcon } from "lucide-react";
+import { LayoutDashboard, Mic, Gavel, Trophy, Settings as SettingsIcon } from "lucide-react";
 import { NAV } from "@/constants/testIds/nav";
 import { cn } from "@/lib/utils";
 
 const items = [
-  { to: "/", label: "Home", icon: Home, testId: NAV.navHome, end: true },
-  { to: "/battles", label: "Battles", icon: Swords, testId: NAV.navBattles },
-  { to: "/crews", label: "Crews", icon: Users, testId: NAV.navCrews },
-  { to: "/profile", label: "Profile", icon: User, testId: NAV.navProfile },
-  { to: "/settings", label: "Config", icon: SettingsIcon, testId: NAV.navSettings },
+  { to: "/admin",    label: "Admin",   icon: LayoutDashboard, testId: NAV.navAdmin },
+  { to: "/emcee",    label: "Emcee",   icon: Mic,             testId: NAV.navEmcee },
+  { to: "/judge",    label: "Judge",   icon: Gavel,           testId: NAV.navJudge },
+  { to: "/results",  label: "Results", icon: Trophy,          testId: NAV.navResults },
+  { to: "/settings", label: "Config",  icon: SettingsIcon,    testId: NAV.navSettings },
 ];
 
 export const BottomNav = () => {
@@ -19,11 +19,10 @@ export const BottomNav = () => {
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <ul className="mx-auto flex max-w-3xl items-stretch justify-between px-2">
-        {items.map(({ to, label, icon: Icon, testId, end }) => (
+        {items.map(({ to, label, icon: Icon, testId }) => (
           <li key={to} className="flex-1">
             <NavLink
               to={to}
-              end={end}
               data-testid={testId}
               className={({ isActive }) =>
                 cn(
