@@ -1,43 +1,54 @@
 # DanceOS — Supabase
 
-Project URL is configured in `frontend/.env` as `REACT_APP_SUPABASE_URL` and the
-anon key as `REACT_APP_SUPABASE_ANON_KEY`. The browser client is wired in
-`frontend/src/lib/supabase.js`.
+Project URL and anon key live in `frontend/.env`:
+
+- `REACT_APP_SUPABASE_URL`
+- `REACT_APP_SUPABASE_ANON_KEY`
+
+The browser client is wired in `frontend/src/lib/supabase.js`.
 
 ## Applying the schema
 
-The Supabase **anon key cannot execute DDL** (creating tables / policies). Run
-the migration once in the dashboard:
+The Supabase **anon key cannot execute DDL** (creating tables / enums /
+policies). Run the migration once in the dashboard:
 
 1. Open <https://supabase.com/dashboard/project/hathejywizgwplqoqpxy/sql/new>
 2. Paste the entire contents of `migrations/0001_init.sql`
 3. Click **Run**
 
 You should see "Success. No rows returned." Tables will appear under
-**Database → Tables**: `profiles`, `crews`, `crew_members`, `battles`,
-`battle_participants`, `judges`.
+**Database → Tables**: `events`, `users`.
 
 ## Tables
 
-| Table                  | Purpose                                                              |
-| ---------------------- | -------------------------------------------------------------------- |
-| `profiles`             | 1:1 with `auth.users`. Handle, display name, style tags, city.       |
-| `crews`                | Squad registry. Slug, name, tagline, city, logo.                     |
-| `crew_members`         | Many-to-many membership (`crew_id`, `profile_id`, `role`).           |
-| `battles`              | Cypher / battle event. Format, status, time, location, organizer.    |
-| `battle_participants`  | Entrants (dancer or crew). Seed, check-in status.                    |
-| `judges`               | Battle judging panel, linked to a profile.                           |
+| Table    | Columns                                                                         |
+| -------- | ------------------------------------------------------------------------------- |
+| `events` | `id` (uuid, pk) · `name` (text) · `created_at`                                  |
+| `users`  | `id` (uuid, pk) · `event_id` (fk → events) · `username` · `password_hash` · `role` (`admin` \| `registration` \| `judge` \| `emcee`) · `created_at` |
+
+Constraints:
+
+- A user belongs to exactly one event (`event_id` is `NOT NULL`).
+- `(event_id, username)` is unique — usernames are scoped to an event.
+- Roles are enforced by the `user_role` PostgreSQL enum.
+- Deleting an event cascades to its users.
+
+## Passwords
+
+The `users.password_hash` column holds a one-way hash (bcrypt or argon2id).
+Plaintext passwords are **never** stored or sent to Supabase — hashing happens
+in the application layer before insert. The bcrypt implementation will be
+added when you ask for the login/registration wiring (not yet built).
 
 ## Row Level Security
 
-RLS is enabled on every table. Highlights:
-
-- All public reads are open (`select`).
-- Profile / crew / battle writes require the matching `auth.uid()` (no
-  cross-user mutation).
-- Judges can only be added/removed by the battle organizer.
+- `events` — RLS enabled, public `select` allowed.
+- `users`  — RLS enabled, **no policies**. The anon key cannot read or write
+  this table, so `password_hash` is never exposed to the browser. All user
+  reads/writes will be performed by server-side code using the service role
+  key (added later when auth is wired).
 
 ## Re-running
 
-The migration is idempotent (`if not exists` / `drop policy if exists ...`),
-so it's safe to re-run after edits.
+The migration is idempotent (`if not exists`, `do $$ ... $$`,
+`drop policy if exists`). Safe to re-run after edits.

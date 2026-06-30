@@ -27,7 +27,7 @@ export function useSupabaseStatus() {
       setStatus("checking");
 
       const { error } = await supabase
-        .from("battles")
+        .from("events")
         .select("id")
         .limit(1);
 
@@ -35,7 +35,7 @@ export function useSupabaseStatus() {
 
       if (!error) {
         setStatus("connected");
-        setDetail("battles · ok");
+        setDetail("events · ok");
         return;
       }
 
