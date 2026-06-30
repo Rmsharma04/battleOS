@@ -1,0 +1,40 @@
+{
+  "summary": "Full e2e test of BattleOS auth flow. Backend: 9/9 pytest cases pass (login for 4 roles, wrong password/event-code -> 401, /api/auth/me works with valid token, rejects missing/bad token). Frontend (Playwright @1280x900): root and unknown routes redirect to /login; all 4 data-testids present on login form; event code auto-uppercases; wrong event-code and wrong password both show inline login-error and stay on /login; login as admin/reg1/judge1/emcee lands on /admin //registration //judge //emcee with the correct page-* testid container; admin page heading contains 'ADMIN // DASHBOARD'; TopBar shows role+username and logout-link; hard refresh of /admin keeps session (rehydrates via /api/auth/me); admin->/judge bounces back to /admin and judge1->/admin bounces back to /judge; logout clears battleos.token from localStorage and /admin is no longer reachable; /settings is accessible and Supabase status card shows CONNECTED with detail 'events · ok'.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/settings - Supabase 'ok' callout", "issues": ["Body copy still says 'DanceOS is wired to Supabase…' — brand was renamed to BattleOS, update text in /app/frontend/src/pages/Settings.jsx (and the schema-missing callout's 'DanceOS tables are not yet created.')"]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_auth.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Cosmetic only: replace remaining 'DanceOS' references with 'BattleOS' in /app/frontend/src/pages/Settings.jsx (lines ~82 and ~98)."
+  ],
+  "critical_code_review_comments": [
+    "auth.py correctly uses Supabase service-role client server-side only and never exposes it to the browser — good.",
+    "Login error response is intentionally generic ('Invalid credentials') for both wrong event code and wrong password — good security posture.",
+    "JWT secret + Supabase keys read via os.environ[...] (fail-fast) — good.",
+    "ProtectedRoute correctly handles loading/anon/wrong-role states, eliminating refresh flicker.",
+    "AuthContext rehydrates from /api/auth/me on mount — verified working.",
+    "Minor: server.py still imports motor/MongoDB and keeps an unused /api/status route while the app has fully migrated to Supabase; consider removing dead Mongo code paths.",
+    "Minor: CORS uses '*' default when CORS_ORIGINS env var is missing while also setting allow_credentials=True; the combination is invalid per the spec. Set CORS_ORIGINS explicitly in production."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_auth.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "Supabase event DEMO2026; admin/admin123, reg1/reg123, judge1/judge123, emcee/emcee123 (from /app/memory/test_credentials.md).",
+  "seed_data_creation": "None. Used existing Supabase seed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend at REACT_APP_BACKEND_URL/api with /api/auth/login and /api/auth/me wired to Supabase. JWT lives in localStorage key 'battleos.token'. Use viewport >=640px to see the TopBar role/username badge. Test file /app/backend/tests/test_auth.py is reusable. All 14 requested feature checks from the review_request pass.",
+  "rca of the issue": "No issues found."
+}

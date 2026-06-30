@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
   <rect width="192" height="192" fill="#050505"/>
   <rect x="8" y="8" width="176" height="176" fill="none" stroke="#EAFF00" stroke-width="3"/>
-  <text x="96" y="92" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="40" fill="#EAFF00" letter-spacing="-2">DANCE</text>
-  <text x="96" y="132" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="40" fill="#FFFFFF" letter-spacing="-2">OS</text>
+  <text x="96" y="92" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="38" fill="#EAFF00" letter-spacing="-2">BATTLE</text>
+  <text x="96" y="132" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="38" fill="#FFFFFF" letter-spacing="-2">OS</text>
   <circle cx="160" cy="32" r="6" fill="#FF3B30"/>
 </svg>

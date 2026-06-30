@@ -1,17 +1,28 @@
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, Mic, Gavel, Trophy, Settings as SettingsIcon } from "lucide-react";
+import { LayoutDashboard, UserRoundCog, Mic, Gavel, Trophy, Settings as SettingsIcon } from "lucide-react";
 import { NAV } from "@/constants/testIds/nav";
+import { useAuth } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";
 
-const items = [
-  { to: "/admin",    label: "Admin",   icon: LayoutDashboard, testId: NAV.navAdmin },
-  { to: "/emcee",    label: "Emcee",   icon: Mic,             testId: NAV.navEmcee },
-  { to: "/judge",    label: "Judge",   icon: Gavel,           testId: NAV.navJudge },
-  { to: "/results",  label: "Results", icon: Trophy,          testId: NAV.navResults },
-  { to: "/settings", label: "Config",  icon: SettingsIcon,    testId: NAV.navSettings },
+const ALL_ITEMS = [
+  { to: "/admin",        label: "Admin",   icon: LayoutDashboard, testId: NAV.navAdmin,    role: "admin" },
+  { to: "/registration", label: "Reg",     icon: UserRoundCog,    testId: "nav-registration", role: "registration" },
+  { to: "/emcee",        label: "Emcee",   icon: Mic,             testId: NAV.navEmcee,    role: "emcee" },
+  { to: "/judge",        label: "Judge",   icon: Gavel,           testId: NAV.navJudge,    role: "judge" },
+  { to: "/results",      label: "Results", icon: Trophy,          testId: NAV.navResults,  role: "*" },
+  { to: "/settings",     label: "Config",  icon: SettingsIcon,    testId: NAV.navSettings, role: "*" },
 ];
 
 export const BottomNav = () => {
+  const { user } = useAuth();
+  const role = user?.role;
+
+  // Show only the tabs relevant to this user: their role's home + Config.
+  // Results is reachable from every role's nav for convenience.
+  const items = ALL_ITEMS.filter(
+    (i) => i.role === "*" || i.role === role
+  );
+
   return (
     <nav
       data-testid={NAV.bottomNav}

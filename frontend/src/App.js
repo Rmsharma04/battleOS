@@ -1,11 +1,13 @@
 import "@/App.css";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { AppShell } from "@/components/layout/AppShell";
 import { AuthShell } from "@/components/layout/AuthShell";
 
 import LoginPage from "@/pages/Login";
-import RegistrationPage from "@/pages/Registration";
 import AdminDashboardPage from "@/pages/AdminDashboard";
+import RegistrationDeskPage from "@/pages/RegistrationDesk";
 import EmceePage from "@/pages/Emcee";
 import JudgePage from "@/pages/Judge";
 import ResultsPage from "@/pages/Results";
@@ -15,26 +17,37 @@ function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <Routes>
-          {/* Auth flow — minimal chrome, no bottom nav */}
-          <Route element={<AuthShell />}>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/registration" element={<RegistrationPage />} />
-          </Route>
+        <AuthProvider>
+          <Routes>
+            {/* Public auth flow */}
+            <Route element={<AuthShell />}>
+              <Route path="/login" element={<LoginPage />} />
+            </Route>
 
-          {/* Operational shell — top bar + 5-tab bottom nav */}
-          <Route element={<AppShell />}>
-            <Route path="/admin" element={<AdminDashboardPage />} />
-            <Route path="/emcee" element={<EmceePage />} />
-            <Route path="/judge" element={<JudgePage />} />
-            <Route path="/results" element={<ResultsPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-          </Route>
+            {/* Authenticated operational shell */}
+            <Route element={<ProtectedRoute />}>
+              <Route element={<AppShell />}>
+                <Route element={<ProtectedRoute roles={["admin"]} />}>
+                  <Route path="/admin" element={<AdminDashboardPage />} />
+                </Route>
+                <Route element={<ProtectedRoute roles={["registration"]} />}>
+                  <Route path="/registration" element={<RegistrationDeskPage />} />
+                </Route>
+                <Route element={<ProtectedRoute roles={["judge"]} />}>
+                  <Route path="/judge" element={<JudgePage />} />
+                </Route>
+                <Route element={<ProtectedRoute roles={["emcee"]} />}>
+                  <Route path="/emcee" element={<EmceePage />} />
+                </Route>
+                {/* Settings is available to every signed-in role */}
+                <Route path="/settings" element={<SettingsPage />} />
+              </Route>
+            </Route>
 
-          {/* Default landing → login */}
-          <Route path="/" element={<Navigate to="/login" replace />} />
-          <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
+            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </Routes>
+        </AuthProvider>
       </BrowserRouter>
     </div>
   );
