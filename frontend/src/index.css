@@ -46,7 +46,7 @@ body {
 
 @layer base {
     :root {
-        /* DanceOS dark-only neo-brutalist tokens (HSL components for shadcn) */
+        /* BattleOS dark-only neo-brutalist tokens (HSL components for shadcn) */
         --background: 0 0% 2%;
         --foreground: 0 0% 100%;
         --card: 0 0% 6%;

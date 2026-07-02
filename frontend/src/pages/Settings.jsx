@@ -77,7 +77,7 @@ export default function SettingsPage() {
                 <AlertTriangle className="h-3.5 w-3.5" /> action required
               </div>
               <p className="font-mono text-xs leading-relaxed text-zinc-300">
-                Project reachable, but DanceOS tables are not yet created. Open the SQL
+                Project reachable, but BattleOS tables are not yet created. Open the SQL
                 editor and run{" "}
                 <span className="text-[#EAFF00]">supabase/migrations/0001_init.sql</span>.
               </p>
@@ -94,7 +94,7 @@ export default function SettingsPage() {
 
           {status === "connected" && (
             <div className="border border-[#EAFF00]/30 bg-[#EAFF00]/[0.05] p-4 font-mono text-xs leading-relaxed text-zinc-300">
-              <span className="text-[#EAFF00]">// ok</span> — schema present. DanceOS is
+              <span className="text-[#EAFF00]">// ok</span> — schema present. BattleOS is
               wired to Supabase and ready for the first feature slice.
             </div>
           )}

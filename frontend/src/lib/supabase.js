@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 
 /**
- * DanceOS — Supabase client (foundation only).
+ * BattleOS — Supabase client (foundation only).
  *
  * Reads:
  *   - REACT_APP_SUPABASE_URL
