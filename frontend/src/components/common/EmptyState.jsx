@@ -12,8 +12,11 @@ export const EmptyState = ({
   description,
   icon: Icon,
   cta,
+  onCta,
   className,
 }) => {
+  const interactive = typeof onCta === "function";
+
   return (
     <section
       data-testid={PAGES.emptyState}
@@ -53,11 +56,15 @@ export const EmptyState = ({
         {cta && (
           <Button
             data-testid={PAGES.primaryCta}
-            disabled
-            className="mt-2 h-11 rounded-none bg-[#EAFF00] px-6 font-display text-xs font-black uppercase tracking-[0.2em] text-black hover:bg-[#D4E600] disabled:opacity-60"
+            type="button"
+            disabled={!interactive}
+            onClick={interactive ? onCta : undefined}
+            className="mt-2 h-11 rounded-none bg-[#EAFF00] px-6 font-display text-xs font-black uppercase tracking-[0.2em] text-black transition-transform hover:bg-[#D4E600] active:scale-[0.98] disabled:opacity-60"
           >
-            {cta}{" "}
-            <span className="ml-2 font-mono text-[10px] opacity-70">// soon</span>
+            {cta}
+            {!interactive && (
+              <span className="ml-2 font-mono text-[10px] opacity-70">// soon</span>
+            )}
           </Button>
         )}
       </div>

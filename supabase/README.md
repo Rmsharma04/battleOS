@@ -13,11 +13,14 @@ The Supabase **anon key cannot execute DDL** (creating tables / enums /
 policies). Run the migration once in the dashboard:
 
 1. Open <https://supabase.com/dashboard/project/hathejywizgwplqoqpxy/sql/new>
-2. Paste the entire contents of `migrations/0001_init.sql`
-3. Click **Run**
+2. Run migrations in order: `0001_init.sql` → `0002_events_extended.sql` →
+   `0003_seed_demo.sql` → `0004_events_updated_at.sql`
+3. Click **Run** for each
 
 You should see "Success. No rows returned." Tables will appear under
 **Database → Tables**: `events`, `users`.
+
+`0004` adds `events.updated_at` (required for Admin event list “Last Updated”).
 
 ## Tables
 

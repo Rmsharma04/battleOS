@@ -11,7 +11,7 @@ export const AppShell = () => {
   return (
     <div className="relative flex min-h-screen flex-col bg-[#050505] text-white">
       <TopBar variant="app" />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-28 pt-6">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-5 pb-28 pt-6">
         <Outlet />
       </main>
       <BottomNav />
